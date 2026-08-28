@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Vĩnh Long — Hành Trình Mở Cõi</title>
+<meta name="description" content="Sổ tay du lịch Vĩnh Long: lịch sử, danh nhân, ẩm thực, di tích và y học cổ truyền.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF6EC;
+    --paper-2:#F3ECDC;
+    --ink:#221F18;
+    --ink-soft:#5B5647;
+    --line:#D8CDB2;
+    --p1:#3F6B35; --p2:#E4A33B; --p1dark:#2c4d25; --tint:#EFF3E4;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:'Be Vietnam Pro',sans-serif;
+    -webkit-font-smoothing:antialiased; min-height:100vh;
+  }
+  .mono{font-family:'Space Mono',monospace;}
+  a{color:inherit;} button{font-family:inherit;}
+  .bgpaper{
+    position:fixed; inset:0; z-index:-1;
+    background-image:radial-gradient(var(--line) 1px, transparent 1px);
+    background-size:18px 18px; opacity:.35;
+  }
+
+  .pheader{ padding:26px 18px 34px; color:#fff; position:relative;
+    background:linear-gradient(160deg,var(--p1),var(--p1dark)); }
+  .pheader::after{
+    content:""; position:absolute; left:0; right:0; bottom:-1px; height:14px;
+    background: radial-gradient(circle at 10px 0, transparent 8px, var(--paper) 8.5px) repeat-x;
+    background-size:20px 16px;
+  }
+  .topbar{ display:flex; align-items:center; justify-content:space-between; margin-bottom:22px; }
+  .brandmark{ display:flex; align-items:center; gap:8px; font-size:12px; letter-spacing:.14em;
+    opacity:.85; text-transform:uppercase; }
+  .brandmark .dot{ width:6px; height:6px; border-radius:50%; background:var(--p2); }
+  .ticket-no{font-size:11px; letter-spacing:.15em; opacity:.75;}
+  .pheader-eyebrow{font-size:11px; letter-spacing:.2em; text-transform:uppercase; opacity:.75; display:block; margin-bottom:10px;}
+  .pheader-name{font-size:clamp(36px,11vw,52px); font-weight:900; line-height:1; margin:0 0 10px; letter-spacing:-.01em;}
+  .pheader-tag{font-size:14.5px; opacity:.92; max-width:380px; line-height:1.55;}
+  .pheader-stat-row{ display:flex; gap:10px; margin-top:22px; flex-wrap:wrap; }
+  .pstat{ background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.28);
+    border-radius:8px; padding:9px 13px; font-size:12px; }
+  .pstat b{display:block; font-size:16px; font-weight:800; margin-bottom:1px;}
+
+  .content-wrap{padding:28px 16px 60px; max-width:640px; margin:0 auto;}
+
+  .sec{ border:1px solid var(--line); background:#fff; border-radius:10px; margin-bottom:14px; overflow:hidden; }
+  .sec-head{ display:flex; align-items:center; gap:12px; padding:16px; cursor:pointer;
+    -webkit-tap-highlight-color:transparent; background:#fff; border:none; width:100%; text-align:left; }
+  .sec-seal{ width:38px; height:38px; border-radius:50%; border:1.5px dashed var(--p1); color:var(--p1);
+    background:var(--tint); display:flex; align-items:center; justify-content:center;
+    font-size:16px; flex-shrink:0; font-family:'Space Mono',monospace; font-weight:700; }
+  .sec-head-txt{flex:1;}
+  .sec-eyebrow{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft);}
+  .sec-title{font-size:17px; font-weight:800; margin-top:1px;}
+  .sec-chevron{font-size:13px; color:var(--ink-soft); transition:transform .2s;}
+  .sec.open .sec-chevron{transform:rotate(180deg);}
+  .sec-body{max-height:0; overflow:hidden; transition:max-height .32s ease;}
+  .sec-body-inner{padding:0 18px 20px 66px; font-size:14.5px; line-height:1.72; color:#332F26;}
+  .sec-body-inner p{margin:0 0 10px;}
+  .sec-body-inner ul{margin:0 0 10px; padding-left:18px;}
+  .sec-body-inner li{margin-bottom:5px;}
+  .sec-body-inner b{color:var(--ink);}
+  .src-block{ margin-top:12px; padding-top:12px; border-top:1px dashed var(--line);
+    display:flex; flex-direction:column; gap:7px; }
+  .src-label{font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:#9a927a;}
+  .src-link{ display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600;
+    text-decoration:none; padding:8px 12px; border-radius:20px; width:fit-content;
+    border:1px solid var(--line); background:var(--tint); color:var(--p1); }
+  .src-link:active{opacity:.7;}
+  .src-pending{font-size:12.5px; color:#9a927a; font-style:italic;}
+
+  .qrbox{ display:flex; align-items:center; gap:12px; background:#fff; border:1px dashed var(--line);
+    border-radius:10px; padding:14px 16px; margin-bottom:18px; }
+  .qrbox-ic{font-size:22px;}
+  .qrbox-txt{font-size:12.5px; line-height:1.5; color:var(--ink-soft);}
+  .qrbox-txt b{color:var(--ink); display:block; font-size:13.5px; margin-bottom:2px;}
+
+  .footnote{ text-align:center; color:var(--ink-soft); font-size:12px; margin-top:26px; line-height:1.7; padding:0 10px; }
+
+  @media (prefers-reduced-motion: reduce){ .sec-body, .sec-chevron{transition:none;} }
+</style>
+</head>
+<body>
+<div class="bgpaper"></div>
+
+<div class="pheader">
+  <div class="topbar">
+    <span class="brandmark mono"><span class="dot"></span>Hành Trình Mở Cõi</span>
+    <span class="ticket-no mono">SỐ 01 / 03</span>
+  </div>
+  <span class="pheader-eyebrow mono">Sổ Tay Lữ Hành · Trái Tim ĐBSCL</span>
+  <div class="pheader-name">Vĩnh Long</div>
+  <div class="pheader-tag">Miệt vườn giữa sông Tiền &amp; sông Hậu — vùng đất được ví như trái tim Đồng bằng sông Cửu Long.</div>
+  <div class="pheader-stat-row"><div class="pstat"><b>6.296 km²</b>Diện tích (mới)</div><div class="pstat"><b>1832</b>Thành lập</div><div class="pstat"><b>Kinh–Khmer–Hoa</b>Dân tộc</div></div>
+</div>
+
+<div class="content-wrap">
+  <div class="qrbox">
+    <span class="qrbox-ic">📱</span>
+    <span class="qrbox-txt"><b>Bạn đang xem qua mã QR</b>Chạm từng mục bên dưới để mở nội dung. Mỗi mục có liên kết "Nguồn tham khảo" dẫn tới bài viết gốc.</span>
+  </div>
+  
+    <div class="sec" id="vinh-long-sec-0">
+      <button class="sec-head" onclick="toggleSec('vinh-long-sec-0')">
+        <span class="sec-seal">🕰️</span>
+        <span class="sec-head-txt">
+          <span class="sec-eyebrow mono">Mục 01</span>
+          <div class="sec-title">Lịch sử hình thành</div>
+        </span>
+        <span class="sec-chevron">▾</span>
+      </button>
+      <div class="sec-body">
+        <div class="sec-body-inner">
+        <p>Vùng đất nằm trong ảnh hưởng của vương quốc Phù Nam từ đầu Công nguyên. Năm 1732, chúa Nguyễn lập châu Định Viễn, dựng dinh Long Hồ. Năm 1832, vua Minh Mạng chia trấn Vĩnh Thanh thành hai tỉnh <b>An Giang</b> và <b>Vĩnh Long</b> — một trong sáu tỉnh đầu tiên của Nam Kỳ.</p>
+        <p>Trải năm lần đổi tên: Vĩnh Long (1832) → Vĩnh Trà (1951) → Vĩnh Long (1964) → Cửu Long (1975, hợp nhất Trà Vinh) → tái lập Vĩnh Long (1992) → và từ 2025, hợp nhất cùng Bến Tre, Trà Vinh thành tỉnh Vĩnh Long mới.</p><div class="src-block"><span class="src-label mono">Nguồn tham khảo</span><a class="src-link" href="https://vinhlong.gov.vn/gioi-thieu/lich-su-hinh-thanh" target="_blank" rel="noopener">↗ vinhlong.gov.vn — Lịch sử hình thành</a><a class="src-link" href="https://www.vietnamplus.vn/lich-su-tinh-vinh-long-trai-tim-cua-vung-dong-bang-song-cuu-long-post1021583.vnp" target="_blank" rel="noopener">↗ VietnamPlus — Lịch sử tỉnh Vĩnh Long</a></div></div>
+      </div>
+    </div>
+    <div class="sec" id="vinh-long-sec-1">
+      <button class="sec-head" onclick="toggleSec('vinh-long-sec-1')">
+        <span class="sec-seal">📐</span>
+        <span class="sec-head-txt">
+          <span class="sec-eyebrow mono">Mục 02</span>
+          <div class="sec-title">Diện tích &amp; vị trí</div>
+        </span>
+        <span class="sec-chevron">▾</span>
+      </button>
+      <div class="sec-body">
+        <div class="sec-body-inner">
+        <p>Trước sáp nhập: 1.525,73 km², ~1.028.822 người. Sau sáp nhập 2025 (Vĩnh Long + Trà Vinh + Bến Tre): <b>6.296,2 km²</b>, dân số khoảng <b>4.194.633 người</b>, 124 xã/phường. Nằm giữa sông Tiền và sông Hậu, nay có thêm bờ biển từ phần đất Bến Tre.</p><div class="src-block"><span class="src-label mono">Nguồn tham khảo</span><a class="src-link" href="https://acchanoi.vn/thong-tin-dien-tich-va-dan-so-tinh-vinh-long-sau-sap-nhap/" target="_blank" rel="noopener">↗ acchanoi.vn — Diện tích, dân số sau sáp nhập</a></div></div>
+      </div>
+    </div>
+    <div class="sec" id="vinh-long-sec-2">
+      <button class="sec-head" onclick="toggleSec('vinh-long-sec-2')">
+        <span class="sec-seal">🧑‍🤝‍🧑</span>
+        <span class="sec-head-txt">
+          <span class="sec-eyebrow mono">Mục 03</span>
+          <div class="sec-title">Con người</div>
+        </span>
+        <span class="sec-chevron">▾</span>
+      </button>
+      <div class="sec-body">
+        <div class="sec-body-inner">
+        <p>Ba dân tộc <b>Kinh – Khmer – Hoa</b> cộng cư lâu đời, tạo văn hóa giao thoa: nói thơ Vân Tiên, nói tuồng, nói vè, hát Huê Tình và đặc biệt là cái nôi của nghệ thuật <b>cải lương</b>.</p><div class="src-block"><span class="src-label mono">Nguồn tham khảo</span><a class="src-link" href="https://vinhlong.dcs.vn/lich-su-hinh-thanh-va-ten-goi-vinh-long-mot-vung-dat-dia-linh-nhan-kiet-1002478.ngn" target="_blank" rel="noopener">↗ vinhlong.dcs.vn — Đất địa linh nhân kiệt</a></div></div>
+      </div>
+    </div>
+    <div class="sec" id="vinh-long-sec-3">
+      <button class="sec-head" onclick="toggleSec('vinh-long-sec-3')">
+        <span class="sec-seal">🏛️</span>
+        <span class="sec-head-txt">
+          <span class="sec-eyebrow mono">Mục 04</span>
+          <div class="sec-title">Danh nhân mở cõi &amp; xây dựng</div>
+        </span>
+        <span class="sec-chevron">▾</span>
+      </button>
+      <div class="sec-body">
+        <div class="sec-body-inner">
+        <ul>
+          <li><b>Nguyễn Thông</b> — Đốc học, lập Văn Xương Các (Văn Thánh Miếu).</li>
+          <li><b>Trương Vĩnh Ký (Petrus Ký)</b> — nhà bác học, khai mở chữ Quốc ngữ &amp; báo chí Việt Nam.</li>
+          <li><b>Bùi Hữu Nghĩa</b> — danh sĩ, nhà thơ yêu nước triều Nguyễn.</li>
+          <li><b>Phạm Hùng</b> — nguyên Chủ tịch Hội đồng Bộ trưởng.</li>
+          <li><b>Út Trà Ôn</b> — "đệ nhất danh ca" cải lương Nam Bộ.</li>
+        </ul><div class="src-block"><span class="src-label mono">Nguồn tham khảo</span><a class="src-link" href="https://mientaykysu.blogspot.com/2014/01/lich-su-hinh-thanh-tinh-vinh-long.html" target="_blank" rel="noopener">↗ Miền Tây Ký Sự — Lịch sử hình thành, danh nhân</a></div></div>
+      </div>
+    </div>
+    <div class="sec" id="vinh-long-sec-4">
+      <button class="sec-head" onclick="toggleSec('vinh-long-sec-4')">
+        <span class="sec-seal">🌿</span>
+        <span class="sec-head-txt">
+          <span class="sec-eyebrow mono">Mục 05</span>
+          <div class="sec-title">Y học cổ truyền dân gian</div>
+        </span>
+        <span class="sec-chevron">▾</span>
+      </button>
+      <div class="sec-body">
+        <div class="sec-body-inner">
+        <p>Vĩnh Long không có một "tổ nghề" y học cổ truyền riêng, nhưng là cái nôi thực hành y học dân gian Nam Bộ — nơi ba cộng đồng Kinh, Khmer, Hoa lưu truyền các bài thuốc Nam từ cây trái miệt vườn (dừa, bưởi, các loại lá) để chữa bệnh dân gian.</p><div class="src-block"><span class="src-label mono">Nguồn tham khảo</span><span class="src-pending">Tổng hợp thực địa — đang cập nhật nguồn trích dẫn trực tuyến</span></div></div>
+      </div>
+    </div>
+    <div class="sec" id="vinh-long-sec-5">
+      <button class="sec-head" onclick="toggleSec('vinh-long-sec-5')">
+        <span class="sec-seal">🍽️</span>
+        <span class="sec-head-txt">
+          <span class="sec-eyebrow mono">Mục 06</span>
+          <div class="sec-title">Món ăn đặc sản</div>
+        </span>
+        <span class="sec-chevron">▾</span>
+      </button>
+      <div class="sec-body">
+        <div class="sec-body-inner">
+        <ul>
+          <li><b>Bưởi Năm Roi</b> — đặc sản trái cây nổi tiếng nhất tỉnh.</li>
+          <li><b>Bánh tráng nem cù lao Lục Sĩ</b> — làng nghề hơn 70 năm.</li>
+          <li><b>Bánh xèo hến</b> cù lao Dài, <b>cá cháy Trà Ôn</b>, <b>cá tai tượng chiên xù</b>.</li>
+          <li>Trái cây miệt vườn: chôm chôm, măng cụt, xoài, cam sành, thanh trà.</li>
+        </ul><div class="src-block"><span class="src-label mono">Nguồn tham khảo</span><a class="src-link" href="https://www.traveloka.com/vi-vn/explore/culinary/dac-san-vinh-long/146233" target="_blank" rel="noopener">↗ Traveloka — 23 đặc sản Vĩnh Long</a><a class="src-link" href="https://fptshop.com.vn/tin-tuc/dien-may/dac-san-vinh-long-160270" target="_blank" rel="noopener">↗ FPT Shop — 12 món đặc sản Vĩnh Long</a></div></div>
+      </div>
+    </div>
+    <div class="sec" id="vinh-long-sec-6">
+      <button class="sec-head" onclick="toggleSec('vinh-long-sec-6')">
+        <span class="sec-seal">📍</span>
+        <span class="sec-head-txt">
+          <span class="sec-eyebrow mono">Mục 07</span>
+          <div class="sec-title">Địa danh văn hóa nên ghé</div>
+        </span>
+        <span class="sec-chevron">▾</span>
+      </button>
+      <div class="sec-body">
+        <div class="sec-body-inner">
+        <ul>
+          <li><b>Văn Thánh Miếu</b> (Văn Xương Các), <b>Công Thần Miếu</b>.</li>
+          <li><b>Cù lao An Bình</b> — miệt vườn, homestay sông nước.</li>
+          <li><b>Làng gốm – lò gạch Mang Thít</b> — "Vương quốc lò gạch".</li>
+          <li><b>Nhà cổ Cai Cường</b>, <b>Cầu Mỹ Thuận</b>, <b>Chợ nổi Trà Ôn</b>.</li>
+        </ul><div class="src-block"><span class="src-label mono">Nguồn tham khảo</span><a class="src-link" href="https://vnexpress.net/cam-nang-du-lich-vinh-long-4698188.html" target="_blank" rel="noopener">↗ VnExpress — Cẩm nang du lịch Vĩnh Long</a><a class="src-link" href="https://www.traveloka.com/vi-vn/explore/destination/dia-diem-du-lich-vinh-long/124871" target="_blank" rel="noopener">↗ Traveloka — Địa điểm du lịch Vĩnh Long</a></div></div>
+      </div>
+    </div>
+    <div class="sec" id="vinh-long-sec-7">
+      <button class="sec-head" onclick="toggleSec('vinh-long-sec-7')">
+        <span class="sec-seal">🌱</span>
+        <span class="sec-head-txt">
+          <span class="sec-eyebrow mono">Mục 08</span>
+          <div class="sec-title">Cây thuốc &amp; dược liệu</div>
+        </span>
+        <span class="sec-chevron">▾</span>
+      </button>
+      <div class="sec-body">
+        <div class="sec-body-inner">
+        <p>Vùng phù sa ngọt, giàu <b>cây thuốc – cây trái vườn nhà</b> hơn là dược liệu rừng núi: dừa, vỏ và lá bưởi, các loại rau lá miệt vườn dùng trong bài thuốc dân gian chữa cảm, tiêu hóa — tiềm năng phát triển sản phẩm dưỡng sinh gắn nông nghiệp bản địa.</p><div class="src-block"><span class="src-label mono">Nguồn tham khảo</span><span class="src-pending">Tổng hợp thực địa — đang cập nhật nguồn trích dẫn trực tuyến</span></div></div>
+      </div>
+    </div>
+  <p class="footnote">Sổ tay lữ hành — Vĩnh Long<br>Cập nhật 2026 · Nội dung tổng hợp phục vụ khách tham quan</p>
+</div>
+
+<script>
+function toggleSec(id){
+  const sec = document.getElementById(id);
+  const body = sec.querySelector('.sec-body');
+  const isOpen = sec.classList.contains('open');
+  document.querySelectorAll('.sec.open').forEach(s=>{
+    if(s !== sec){ s.classList.remove('open'); s.querySelector('.sec-body').style.maxHeight = 0; }
+  });
+  if(isOpen){ sec.classList.remove('open'); body.style.maxHeight = 0; }
+  else { sec.classList.add('open'); body.style.maxHeight = body.scrollHeight + 'px'; }
+}
+// auto-open the first section for a nice first impression
+document.addEventListener('DOMContentLoaded', ()=>{
+  const first = document.querySelector('.sec');
+  if(first){ toggleSec(first.id); }
+});
+</script>
+</body>
+</html>
